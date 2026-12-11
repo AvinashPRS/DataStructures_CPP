@@ -14,13 +14,10 @@ public:
         int count = 0;
 
         for (int row = 0; row < grid.size(); row++) {
-
             for (int col = 0; col < grid[0].size(); col++) {
-
+                // check if the current cell is land ('1') and not visited
                 if (grid[row][col] == '1') {
-
                     count++;
-
                     dfs(row, col, grid);      // explore the regions elsewhere
                 }
             }

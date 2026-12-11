@@ -47,6 +47,7 @@ def install(name, defn):
     np = lookup(name)
     if np is None:
         hashval = hash_str(name)
+        # pointer assignment: new node points to the current head of the list
         np = NList(name, defn, hashtab[hashval])
         hashtab[hashval] = np
     else:
@@ -121,6 +122,7 @@ def get_line_rest(reader, lim=MAXWORD):
     return "".join(buf)
 
 
+# main code harness:
 def main():
     print("--- K&R Macro Preprocessor Running Mini-Simulation ---")
     print("Type lines of code below. Example:")

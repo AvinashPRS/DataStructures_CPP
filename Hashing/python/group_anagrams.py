@@ -21,7 +21,7 @@ def group_anagrams(arr):
 
     # build groups
     for word in arr:
-        anagrams["".join(sorted(word))].append(word)
+        anagrams["".join(sorted(word))].append(word)       # we need join because sorted returns a list of characters
 
     # remove groups containing only one word
     return {k: v for k, v in anagrams.items() if len(v) >= 2}

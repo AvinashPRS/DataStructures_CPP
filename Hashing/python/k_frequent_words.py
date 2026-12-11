@@ -46,6 +46,7 @@ def k_frequent_words_pqueue(arr, k):
     return k_freq
 
 
+# main code harness:
 if __name__ == "__main__":
     arr = ["I", "apple", "banana", "was", "apple", "orange", "apple", "banana", "new",
            "new", "new"]
@@ -55,3 +56,46 @@ if __name__ == "__main__":
     print()
     for w, _ in k_frequent_words_pqueue(arr, 2):
         print(w)
+
+
+
+"""
+# what does Counter do in Python:
+The `Counter` class from the `collections` module in Python is a specialized dictionary subclass designed to count hashable objects. It is particularly useful for counting the occurrences of elements in an iterable,
+such as a list or a string. The `Counter` class provides a convenient way to tally up the frequency of items and offers various methods to manipulate and retrieve the counts.
+
+
+Counter is a specialized dictionary subclass in Python's collections module designed 
+specifically for counting hashable items. It replaces manual loops and setdefault() counting patterns by tallying elements automatically in a single step.
+
+
+from collections import Counter
+
+# Counting items in a list
+fruits = ["apple", "banana", "apple", "orange", "banana", "apple"]
+fruit_counts = Counter(fruits)
+
+print(fruit_counts)
+# Output: Counter({'apple': 3, 'banana': 2, 'orange': 1})
+
+# Counting characters in a string
+letter_counts = Counter("mississippi")
+print(letter_counts)
+# Output: Counter({'i': 4, 's': 4, 'p': 2, 'm': 1})
+
+
+
+
+from collections import Counter
+
+arr = ["cat", "dog", "cat", "bird", "dog", "cat"]
+freq = list(Counter(arr).items())        # list allows to sort the items by frequency and return the first k terms
+
+print(freq)
+# Output: [('cat', 3), ('dog', 2), ('bird', 1)]
+
+
+
+
+
+"""

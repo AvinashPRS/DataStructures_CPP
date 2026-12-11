@@ -46,6 +46,8 @@ def string_decomposition_possible(sentence, words):
             if does_sentence_contain_words(sentence, i, word_freq, words)]
 
 
+
+# main code harness:
 if __name__ == "__main__":
     sentence = "amanaplanacanal"
     words = ["can", "apl", "ana"]

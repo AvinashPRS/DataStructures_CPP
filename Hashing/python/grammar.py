@@ -71,3 +71,36 @@ def gen_sentence(g):
 if __name__ == "__main__":
     sentence = gen_sentence(read_grammar(sys.stdin))
     print(" ".join(sentence))
+
+
+
+
+"""
+words = ["eat", "tea", "tan", "ate", "nat", "bat"]
+anagrams = {}
+
+for word in words:
+    # Create the sorted string key
+    key = "".join(sorted(word))
+    
+    # Insert [] if key is new, then append the word to the returned list
+    anagrams.setdefault(key, []).append(word)
+
+print(anagrams)
+# Output: {'aet': ['eat', 'tea', 'ate'], 'ant': ['tan', 'nat'], 'abt': ['bat']}
+
+
+
+grades = {}
+
+# Creates 'Alice': {} first, then sets 'Math': 95 inside it
+grades.setdefault("Alice", {})["Math"] = 95
+grades.setdefault("Alice", {})["Science"] = 88
+
+print(grades)
+# Output: {'Alice': {'Math': 95, 'Science': 88}}
+
+
+
+
+"""
