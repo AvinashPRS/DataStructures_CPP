@@ -9,7 +9,7 @@
 // --- Basic Tensor (2D Matrix: [rows x cols]) ---
 struct Matrix {
     int rows, cols;
-    std::vector<float> data;
+    std::vector<float> data;           // note how the data is stored in a 1D vector for efficiency
 
     Matrix(int r = 0, int c = 0, float val = 0.0f)
         : rows(r), cols(c), data(r * c, val) {}
@@ -23,6 +23,7 @@ struct Matrix {
         for (auto& x : data) x = dist(gen);
     }
 };
+
 
 // --- Core Math Operations ---
 Matrix matmul(const Matrix& A, const Matrix& B) {
@@ -39,6 +40,8 @@ Matrix matmul(const Matrix& A, const Matrix& B) {
     return C;
 }
 
+
+// -----Transpose of a matrix:-----
 Matrix transpose(const Matrix& A) {
     Matrix T(A.cols, A.rows);
     for (int i = 0; i < A.rows; ++i)
@@ -47,6 +50,9 @@ Matrix transpose(const Matrix& A) {
     return T;
 }
 
+
+
+// ----Element-wise addition of two matrices:
 Matrix add(const Matrix& A, const Matrix& B) {
     if (A.rows != B.rows || A.cols != B.cols)
         throw std::invalid_argument("Add dimension mismatch");
@@ -55,6 +61,8 @@ Matrix add(const Matrix& A, const Matrix& B) {
     return C;
 }
 
+
+// Add bias vector to each row of matrix A:
 Matrix addBias(const Matrix& A, const std::vector<float>& bias) {
     if (A.cols != static_cast<int>(bias.size()))
         throw std::invalid_argument("Bias dimension mismatch");
@@ -65,11 +73,14 @@ Matrix addBias(const Matrix& A, const std::vector<float>& bias) {
     return C;
 }
 
+
+// softmax applied row-wise:
 void softmaxRows(Matrix& M) {
     for (int i = 0; i < M.rows; ++i) {
         float max_val = -std::numeric_limits<float>::infinity();
         for (int j = 0; j < M.cols; ++j) max_val = std::max(max_val, M(i, j));
-        float sum = 0.0f;
+        // apply softmax rowwise:
+        float sum = 0.0f;     
         for (int j = 0; j < M.cols; ++j) {
             M(i, j) = std::exp(M(i, j) - max_val);
             sum += M(i, j);
@@ -78,15 +89,19 @@ void softmaxRows(Matrix& M) {
     }
 }
 
+
+// GELU activation function:
 Matrix gelu(const Matrix& M) {
     Matrix out(M.rows, M.cols);
     const float c = std::sqrt(2.0f / 3.14159265f);
-    for (size_t i = 0; i < M.data.size(); ++i) {
+    // note that the activation is applied element-wise:
+    for (size_t i = 0; i < M.data.size(); ++i) {         
         float x = M.data[i];
         out.data[i] = 0.5f * x * (1.0f + std::tanh(c * (x + 0.044715f * x * x * x)));
     }
     return out;
 }
+
 
 // --- Neural Network Layers ---
 struct Linear {
@@ -103,6 +118,9 @@ struct Linear {
     }
 };
 
+
+
+// layer normalization without storing intermediate states (stateless)
 struct LayerNorm {
     int d_model;
     std::vector<float> gamma, beta;
@@ -133,6 +151,8 @@ struct LayerNorm {
     }
 };
 
+
+// Embedding:
 struct Embedding {
     Matrix weights;
     int d_model;
@@ -153,6 +173,8 @@ struct Embedding {
     }
 };
 
+
+// Positional Encoding:
 Matrix positionalEncoding(int seq_len, int d_model) {
     Matrix pe(seq_len, d_model);
     for (int pos = 0; pos < seq_len; ++pos) {
@@ -164,6 +186,8 @@ Matrix positionalEncoding(int seq_len, int d_model) {
     }
     return pe;
 }
+
+
 
 // --- Multi-Head Attention ---
 struct MultiHeadAttention {
@@ -224,6 +248,8 @@ struct MultiHeadAttention {
     }
 };
 
+
+
 // --- Position-Wise Feed-Forward Network ---
 struct FeedForward {
     Linear fc1, fc2;
@@ -251,6 +277,8 @@ struct EncoderLayer {
     }
 };
 
+
+// --- Decoder Layer ---
 struct DecoderLayer {
     MultiHeadAttention self_attn, cross_attn;
     FeedForward ffn;
@@ -271,6 +299,8 @@ struct DecoderLayer {
         return add(x2, ffn.forward(n3));
     }
 };
+
+
 
 // --- Full Encoder-Decoder Transformer ---
 class Transformer {
@@ -312,7 +342,7 @@ public:
 
 
 
-// --- Test Run ---
+// ------- Test Run ---------
 int main(int argc, char** argv) {
     int src_vocab = 100, tgt_vocab = 100;
     Transformer model(src_vocab, tgt_vocab, /*d_model=*/64, /*heads=*/4, /*d_ff=*/256, /*layers=*/2);

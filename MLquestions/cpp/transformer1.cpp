@@ -12,10 +12,8 @@
 #include <vector>
 
 
-
-// g++ -std=c++17 -O3 -march=native text_transformer.cpp -o text_transformer
-//./text_transformer my_book.txt
-
+// run the following command to compile and run the code:
+// g++ -std=c++17 -O3 -march=native transformer1.cpp -o transformer1 && ./transformer1 my_book.txt
 
 
 // --- Basic Tensor (2D Matrix: [rows x cols]) ---
@@ -470,6 +468,9 @@ struct WordTokenizer {
     }
 };
 
+
+
+// main code harness:
 int main(int argc, char* argv[]) {
     std::string filepath = (argc > 1) ? argv[1] : "corpus.txt";
 
