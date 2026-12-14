@@ -20,24 +20,34 @@ using namespace std;
 
 using Tokens = vector<string>;
 
+/*
+• Removed the flush lambda and inner loop: Tracking hasAlpha as each character is added removes the extra pass over cur when a word ends.
+• Direct unsigned char range-for loop: Iterating as for (unsigned char c : text) safely handles <cctype> functions (isalnum, isalpha, tolower) without needing a separate cast line inside the loop.
+• Added std::move: Moving cur into tokens prevents unnecessary string allocations/copies. Note that cur.clear() is still called right after std::move(cur) to guarantee cur is empty and ready for the next token.
+• Added std:: prefixes: Explicitly scoping standard library types and functions avoids reliance on using namespace std; in headers or larger files.
+*/
+
 // split on whitespace and punctuation (apostrophes stay inside words), keep tokens with a letter
-Tokens tokenize(const string& text) {
+Tokens tokenize(const std::string& text) {
     Tokens tokens;
-    string cur;
-    auto flush = [&] {
-        bool hasAlpha = false;
-        for (char c : cur) hasAlpha |= isalpha((unsigned char)c) != 0;
-        if (hasAlpha) tokens.push_back(cur);
-        cur.clear();
-    };
-    for (char ch : text) {
-        unsigned char c = ch;
-        if (isalnum(c) || c == '\'') cur += char(tolower(c));
-        else flush();
+    std::string cur;
+    bool hasAlpha = false;
+
+    for (unsigned char c : text) {
+        if (std::isalnum(c) || c == '\'') {
+            hasAlpha |= std::isalpha(c) != 0;
+            cur += static_cast<char>(std::tolower(c));
+        } else {
+            if (hasAlpha) tokens.push_back(std::move(cur));
+            cur.clear();
+            hasAlpha = false;
+        }
     }
-    flush();
+    if (hasAlpha) tokens.push_back(std::move(cur));
     return tokens;
 }
+
+
 
 class CustomNB {
     static constexpr double ALPHA = 0.5;
@@ -80,6 +90,8 @@ public:
         return s;
     }
 
+
+    // predict the label with the highest score
     string predict(const Tokens& text) const {
         auto s = scores(text);
         string best;
@@ -93,7 +105,9 @@ public:
     }
 };
 
-int main() {
+
+// main code harness:
+int main(int argc, char** argv) {
     // "0" means spam, "1" means not spam
     map<string, vector<string>> emails = {
         {"0",
@@ -124,5 +138,6 @@ int main() {
         cout << "\"" << ip << "\"\n  log P(spam) = " << s["0"] << ", log P(not spam) = " << s["1"] << "  -> "
              << (nb.predict(tokens) == "0" ? "spam" : "not spam") << "\n";
     }
+
     return 0;
 }
