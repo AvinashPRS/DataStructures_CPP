@@ -10,7 +10,9 @@
 
 // g++ -std=c++17 -O2 tokenize.cpp -o tokenizer && ./tokenizer
 // note the following code is used in Naive Bayes spam filter example, but here we focus on the tokenizer itself
-
+// The tokenizer reads from any std::istream (std::cin, std::ifstream, std::istringstream, etc.) and extracts 
+// tokens based on alphanumeric characters and apostrophes. It ignores punctuation and whitespace, and converts all tokens to lowercase.
+// Only tokens containing at least one alphabetic character are retained.
 using Tokens = std::vector<std::string>;         // Type alias for a vector of strings representing tokens
 
 // Core stream tokenizer: works with std::cin, std::ifstream, std::istringstream, etc.
@@ -25,7 +27,7 @@ Tokens tokenize(std::istream& in) {
         if (std::isalnum(c) || c == '\'') {
             hasAlpha |= std::isalpha(c) != 0;      // Check if the character is alphabetic, hasAlpha |= std::isalpha(c) != 0; acts as a one-way "latch" that sets hasAlpha to true as soon as at least one alphabetic letter is found in the current word, and keeps it true for the rest of that word
             cur += static_cast<char>(std::tolower(c));
-        } else {     // Non-alphanumeric character encountered, a delimiter for tokens
+        } else {     // Non-alphanumeric character encountered, a delimiter for tokens, we need to finalize the current token if it has at least one alphabetic character
             if (hasAlpha) tokens.push_back(std::move(cur));   // Move the current token into the tokens vector, only if it contains at least one alphabetic character
             cur.clear();             // Clear the current token string for the next token
             hasAlpha = false;        // Reset for the next token

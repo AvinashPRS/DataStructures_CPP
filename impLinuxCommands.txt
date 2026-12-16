@@ -1,0 +1,57 @@
+                                    #===========================================================
+                                                     Important Linux Commands
+#========================================================================================================================
+
+# Important linux commands:
+
+find . -type f -mmin -60                                               # finds all the recent files added in the last 60 mins
+
+find . -name "*.pyc" -type f -delete                                   # recursively deletes all the files in current folder/subfolders with a given extension
+
+Before using the above use find . -name "*.pyc" -type f to check all the files that are going to get deleted
+
+Therefore, the following command deletes all the files with a given extension and displays the current list of files:
+
+find . -name "*.pyc" -type f -delete && find . -type f -mmin -60        <- removes all the files with extension ".pyc" and displays the current list
+
+
+find . -maxdepth 3 -type f -mtime -1           # max depth till the depth you want to go
+
+
+find . -name '*.jpg' -o -name '*.png' -print | grep Robert            # I want to find all .pdf and .jpg files that's named Robert
+
+find . -name '*.pyc' -o -name '*.png' -o -name '*.py' -print | grep vae         # the one that I have used here and finds all the files that has vae in it
+
+rm -rf folder-name                   # removes a folder and all its contents
+
+diff file_name1 file_name2           # brings out the diffs between files
+
+
+# how to check ehat has changed in the file in last 60 mins or so  <- use git at your rescue
+git diff submission/models/fsvae.py          # this checks the change that has occurred in the file fsvae recently
+
+find . -type f -mmin -60 | du                # gives you the file sizes from recent fetch, file sizes
+
+
+# very powerful command below to remove or prune all the unwanted files from the folders/subfolders
+find . -maxdepth 1 -type f -name "*.Identifier" -delete      # delete all the files with extension ".Identifier" from  current dir
+find . -maxdepth 4 -type f -name "*.pyc" -delete             # as an exmaple working command for .pyc file
+
+
+# To view the contents of a ZIP file in Ubuntu without extracting it, use the terminal command:
+unzip -l file.zip        # contents of the file.zip
+
+# delete files or folders from zip file without unzipping it
+zip -d ps2.zip models/nns/__pycache__/*          # removes the entire __pycache__ folder from the ps.zip
+
+zip -d archive.zip "*.txt"    # remove all the files of a certain type
+
+zip -d archive.zip file.txt   # remove a single file
+
+find . -mtime 0 -type f | xargs grep "pattern"     # grep a pattern in the find command for the files
+
+
+
+
+
+
